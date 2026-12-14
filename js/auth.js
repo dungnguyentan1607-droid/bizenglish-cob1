@@ -36,16 +36,21 @@
     : e.name === 'OperationError' ? 'Web vừa được cập nhật. Hãy tải lại trang (Ctrl+F5) rồi đăng nhập lại.'
     : e instanceof TypeError ? 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.' : e.message;
   const pw = (id, ac, extra) => `<div class="pw"><input class="field" type="password" id="${id}" autocomplete="${ac}" required ${extra || ''}><button type="button" data-eye title="Hiện/ẩn mật khẩu">👁</button></div>`;
+  const disp = () => Store.pref('nick') || ses.name;
+  function showName() {
+    const ab = document.getElementById('acctBtn');
+    ab.innerHTML = '👤 <span class="lbl">' + esc(disp()) + '</span>'; ab.title = 'Tài khoản: ' + ses.user;
+    window.SESSION = { user: ses.user, name: disp() };
+  }
   const eyes = el => el.querySelectorAll('[data-eye]').forEach(b => b.onclick = () => { const i = b.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password'; });
 
   function start(refMsg) {
     Store.use(ses.user);
     const prev = Store.visit();
     const ab = document.getElementById('acctBtn');
-    ab.innerHTML = '👤 <span class="lbl">' + esc(ses.name) + '</span>'; ab.title = 'Tài khoản: ' + ses.user; ab.onclick = account; ab.classList.remove('hidden');
+    showName(); ab.onclick = account; ab.classList.remove('hidden');
     gate.classList.add('hidden'); gate.innerHTML = ''; document.body.classList.remove('gated');
-    window.SESSION = { user: ses.user, name: ses.name };
-    if (window.Mascot) Mascot.init(ses.name, prev);
+    if (window.Mascot) Mascot.init(disp(), prev);
     startApp();
     if (refMsg) setTimeout(() => U.toast(refMsg), 600);
     let last = Date.now();
@@ -92,7 +97,10 @@
   function account() {
     const d = document.createElement('div'); d.className = 'gate ov';
     d.innerHTML = `<form class="gate-box"><button type="button" class="gate-x" data-x title="Đóng">✕</button>
-      <div class="kicker">Tài khoản</div><h2>${esc(ses.name)}</h2><p class="gate-note">Tên đăng nhập: <b>${esc(ses.user)}</b> · mã mời của bạn để giới thiệu bạn bè: <b>${esc(ses.user)}</b></p>
+      <div class="kicker">Tài khoản</div><h2 data-nm>${esc(disp())}</h2><p class="gate-note">Tên đăng nhập: <b>${esc(ses.user)}</b> · mã mời của bạn để giới thiệu bạn bè: <b>${esc(ses.user)}</b></p>
+      <label for="nk">Biệt danh của bạn <small>web sẽ gọi bạn bằng tên này</small></label>
+      <div class="nick"><input class="field" id="nk" maxlength="24" autocomplete="off" placeholder="${esc(ses.name)}" value="${esc(Store.pref('nick') || '')}"><button type="button" class="btn" data-nk>Lưu</button></div>
+      ${window.Mascot ? `<label>Linh vật đồng hành <small data-mn></small></label><div class="m-pick">${Mascot.LIST.map(m => `<button type="button" data-m="${m.id}" title="${esc(m.name)} · ${esc(m.kind)}">${Mascot.art(m)}</button>`).join('')}</div>` : ''}
       <div class="acct-links"><a class="btn" href="#/cong-cu" data-x>📒 Sổ tay, câu đã báo lỗi, sao lưu <span>→</span></a><a class="btn" href="#/lich-su" data-x>🕘 Lịch sử làm bài <span>→</span></a></div>
       <h3 style="margin-top:22px;font-size:22px">Đổi mật khẩu</h3>
       <label>Mật khẩu hiện tại</label>${pw('o', 'current-password')}
@@ -105,6 +113,23 @@
     const close = () => d.remove();
     d.querySelectorAll('[data-x]').forEach(x => x.addEventListener('click', close));
     d.onclick = e => { if (e.target === d) close(); };
+    const nk = f.querySelector('#nk'), mn = d.querySelector('[data-mn]');
+    const saveNick = () => {
+      const v = nk.value.replace(/\s+/g, ' ').trim().slice(0, 24); nk.value = v;
+      Store.pref('nick', v); showName(); d.querySelector('[data-nm]').textContent = disp();
+      if (window.Mascot) Mascot.rename(disp());
+      const g = document.querySelector('.home-title .grad'); if (g) g.textContent = disp();
+      U.toast(v ? 'Đã lưu biệt danh: ' + v : 'Đã bỏ biệt danh, web sẽ gọi bạn là ' + ses.name);
+    };
+    d.querySelector('[data-nk]').onclick = saveNick;
+    nk.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); saveNick(); } };
+    const mark = () => {
+      const c = Mascot.current();
+      d.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === c));
+      const m = Mascot.LIST.find(x => x.id === c); if (m && mn) mn.textContent = m.name + ' · ' + m.kind;
+    };
+    d.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { Mascot.choose(b.dataset.m); mark(); });
+    if (mn) mark();
     d.querySelector('[data-out]').onclick = () => { drop(); location.hash = ''; location.reload(); };
     f.onsubmit = async e => {
       e.preventDefault(); m.className = 'gate-msg';

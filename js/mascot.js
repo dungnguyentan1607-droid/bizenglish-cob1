@@ -1,7 +1,7 @@
-/* Linh vật Bizzy: chào theo buổi, nhắc học dựa trên tiến độ của tài khoản. Không gọi AI. */
+/* Linh vật: chào theo buổi, nhắc học dựa trên tiến độ của tài khoản. Không gọi AI. Chọn linh vật trong hộp tài khoản (Store.pref('mascot')). */
 window.Mascot = (function () {
   const esc = U.esc;
-  let el, bub, name = '', prevVisit = 0, tips = [], idx = 0, greeted = false, idleT = 0, last = Date.now();
+  let el, bub, name = '', cur, prevVisit = 0, tips = [], idx = 0, greeted = false, idleT = 0, last = Date.now();
   const SVG = `<svg viewBox="0 0 120 120" aria-hidden="true"><defs>
     <radialGradient id="mgB" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#D9D2F7"/><stop offset=".55" stop-color="#B8AEE3"/><stop offset="1" stop-color="#838BCC"/></radialGradient>
     <linearGradient id="mgC" x1="0" x2="1"><stop offset="0" stop-color="#3B3F6E"/><stop offset="1" stop-color="#2E3156"/></linearGradient></defs>
@@ -19,6 +19,14 @@ window.Mascot = (function () {
     <g class="eye"><ellipse cx="74" cy="62" rx="6" ry="7.5" fill="#2E3156"/><circle cx="76.3" cy="59" r="2.2" fill="#fff"/></g>
     <ellipse cx="37" cy="73" rx="6" ry="3.5" fill="#F4A6F2" opacity=".75"/><ellipse cx="83" cy="73" rx="6" ry="3.5" fill="#F4A6F2" opacity=".75"/>
     <path d="M53 72 Q60 79 67 72" stroke="#2E3156" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+  const LIST = [
+    ['bizzy', 'Bizzy', 'mũ tốt nghiệp', 'float'], ['narwhal', 'Nana', 'kỳ lân biển', 'swim'], ['panda', 'Bông', 'gấu trúc', 'float'],
+    ['bat', 'Mimi', 'dơi tím', 'fly'], ['sheep', 'Mây', 'cừu bông', 'float'], ['sloth', 'Lười', 'con lười', 'float'],
+    ['axolotl', 'Đào', 'kỳ giông hồng', 'swim'], ['jelly', 'Bubu', 'sứa', 'swim'], ['hamster', 'Mochi', 'chuột hamster', 'float'],
+    ['chick', 'Chíp', 'gà con', 'fly'], ['cow', 'Sữa', 'bò sữa', 'float'], ['snail', 'Mầm', 'ốc sên', 'float'], ['bird', 'Lam', 'chim xanh', 'fly']
+  ].map(a => ({ id: a[0], name: a[1], kind: a[2], move: a[3] }));
+  const find = id => LIST.find(m => m.id === id) || LIST[0];
+  const art = m => m.id === 'bizzy' ? SVG : `<img src="css/img/linh-vat/${m.id}.png" alt="" draggable="false">`;
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const GREET = [
     [5, 11, ['Chào buổi sáng, {n}! ☀️ Bắt đầu ngày mới bằng vài từ vựng nhé?', 'Sáng tốt lành, {n}! Đầu óc đang tỉnh táo, làm 20 câu trắc nghiệm là hợp nhất.']],
@@ -38,7 +46,7 @@ window.Mascot = (function () {
     const L = [];
     L.push({ t: greet() });
     if (away >= 3) L.push({ t: `Lâu quá không gặp! ${away} ngày rồi đó 🥺 Mình bắt đầu lại nhẹ nhàng nhé.`, c: [['Ôn từ vựng', '#/tu-vung']] });
-    else if (away === -1) L.push({ t: 'Lần đầu gặp nhau! Mình là Bizzy, sẽ nhắc bạn học mỗi ngày. Bấm vào mình bất cứ lúc nào nhé 💜', c: [['Xem lộ trình', '#/lo-trinh']] });
+    else if (away === -1) L.push({ t: `Lần đầu gặp nhau! Mình là ${cur.name}, sẽ nhắc bạn học mỗi ngày. Bấm vào mình bất cứ lúc nào nhé 💜`, c: [['Xem lộ trình', '#/lo-trinh']] });
     if (today) L.push({ t: `Hôm nay bạn học rồi, chuỗi 🔥 ${st} ngày. Giỏi lắm!` });
     else if (st > 0) L.push({ t: `Chuỗi 🔥 ${st} ngày sắp đứt! Làm một bài ngắn để giữ chuỗi nhé.`, c: [['Làm 20 câu', '#/lam-bai/trac-nghiem']] });
     if (wrong) L.push({ t: `Bạn còn ${wrong} câu làm sai đang chờ ôn lại. Ôn ngay khi còn nhớ nhé!`, c: [['Ôn câu sai', '#/lam-bai/cau-sai']] });
@@ -53,7 +61,7 @@ window.Mascot = (function () {
     const tp = tips[idx];
     el.classList.remove('unread');
     bub.classList.remove('hidden');
-    bub.innerHTML = `<button class="m-x" title="Đóng">✕</button><div class="m-name">Bizzy</div><div class="m-text"><span class="m-typing"><i></i><i></i><i></i></span></div>`;
+    bub.innerHTML = `<button class="m-x" title="Đóng">✕</button><div class="m-name">${esc(cur.name)}</div><div class="m-text"><span class="m-typing"><i></i><i></i><i></i></span></div>`;
     bub.querySelector('.m-x').onclick = hide;
     setTimeout(() => {
       if (bub.classList.contains('hidden')) return;
@@ -63,18 +71,27 @@ window.Mascot = (function () {
     }, 550);
   }
   function hide() { bub.classList.add('hidden'); }
-  function anim(c) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); setTimeout(() => el.classList.remove(c), 1600); }
+  function anim(c, ms) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); setTimeout(() => el.classList.remove(c), ms || 1600); }
+  function set(id) {
+    cur = find(id);
+    const b = el.querySelector('.m-bot');
+    b.title = cur.name; b.dataset.move = cur.move;
+    b.querySelector('.m-body').innerHTML = art(cur);
+    if (!bub.classList.contains('hidden')) bub.querySelector('.m-name').textContent = cur.name;
+  }
   function init(n, prev) {
     name = n; prevVisit = prev;
     if (el) el.remove();
     el = document.createElement('div'); el.className = 'mascot';
-    el.innerHTML = `<div class="m-bubble hidden"></div><button class="m-bot" title="Bizzy">${SVG}<span class="m-dot"></span></button>`;
+    el.innerHTML = `<div class="m-bubble hidden"></div><button class="m-bot"><span class="m-shadow"></span><span class="m-fly"><span class="m-body"></span></span><span class="m-dot"></span></button>`;
     document.body.appendChild(el);
     bub = el.querySelector('.m-bubble');
-    el.querySelector('.m-bot').onclick = () => { anim('hop'); tips = build(); show(idx + 1); };
+    set(Store.pref('mascot'));
+    el.querySelector('.m-bot').onclick = () => { anim('hop', 1000); tips = build(); show(idx + 1); };
     ['click', 'keydown', 'scroll', 'mousemove', 'touchstart'].forEach(e => addEventListener(e, () => { last = Date.now(); }, { passive: true }));
     clearInterval(idleT);
-    idleT = setInterval(() => { if (Date.now() - last > 120000 && bub.classList.contains('hidden') && !document.body.classList.contains('exam-mode')) { last = Date.now(); el.classList.add('unread'); anim('hop'); } }, 15000);
+    idleT = setInterval(() => { if (Date.now() - last > 120000 && bub.classList.contains('hidden') && !document.body.classList.contains('exam-mode')) { last = Date.now(); el.classList.add('unread'); anim('hop', 1000); }
+      else if (Math.random() < .2 && !document.body.classList.contains('exam-mode') && !document.hidden) anim('swoop', 2600); }, 15000);
   }
   function onRoute(r) {
     if (!el) return;
@@ -85,5 +102,7 @@ window.Mascot = (function () {
     if (r === 'home' && !greeted) { greeted = true; tips = build(); setTimeout(() => { show(0); anim('wave'); }, 700); }
     else if (r !== 'home') hide();
   }
-  return { init, onRoute };
+  function choose(id) { if (!el) return; Store.pref('mascot', id); set(id); anim('hop', 1000); }
+  function rename(n) { name = n; }
+  return { init, onRoute, choose, rename, LIST, art, current: () => cur && cur.id };
 })();

@@ -2,7 +2,7 @@
 window.Store = (function () {
   const BASE = 'bizenglish.cob1.v1';
   let KEY = BASE, mem = null;
-  const blank = () => ({ history: [], wrong: {}, known: {}, box: {}, notebook: [], reports: [], days: {}, nodeDone: {}, seen: {}, games: {}, tr: {}, lastVisit: 0 });
+  const blank = () => ({ history: [], wrong: {}, known: {}, box: {}, notebook: [], reports: [], days: {}, nodeDone: {}, seen: {}, games: {}, tr: {}, prefs: {}, lastVisit: 0 });
   const dkey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   function load() {
     if (mem) return mem;
@@ -33,6 +33,7 @@ window.Store = (function () {
       return pool[Math.floor(Math.random() * pool.length)];
     },
     best(game, pts) { const s = load(), old = s.games[game] || 0; if (pts > old) { s.games[game] = pts; save(); } api.touchDay(); return { best: Math.max(old, pts), isNew: pts > old && pts > 0 }; },
+    pref(k, v) { const s = load(); if (v === undefined) return s.prefs[k]; s.prefs[k] = v; save(); },
     trGet(t) { return load().tr[t]; },
     trSet(t, v) { const s = load(), k = Object.keys(s.tr); if (k.length >= 300) delete s.tr[k[0]]; s.tr[t] = v; save(); },
     toggleKnown(id) { const s = load(); if (s.known[id]) delete s.known[id]; else s.known[id] = 1; save(); return !!s.known[id]; },
