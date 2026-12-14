@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, user-scalable=yes">
+<title>biz. ENGLISH HUB – Ôn COB1</title>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('bizcob1.theme') || 'light'; } catch (e) { }</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/exam.css">
+<link rel="stylesheet" href="css/gate.css">
+<link rel="stylesheet" href="css/mascot.css">
+<link rel="stylesheet" href="css/book.css">
+</head>
+<body class="gated">
+<header class="topbar" id="topbar">
+  <a class="brand" href="#/"><span class="brand-main">biz<b>.</b></span><span class="brand-sub">ENGLISH HUB</span></a>
+  <nav class="nav" id="nav">
+    <a href="#/" data-r="home">Trang chủ</a>
+    <a href="#/lo-trinh" data-r="lo-trinh">Lộ trình</a>
+    <a href="#/on-tap" data-r="on-tap">Ôn tập</a>
+    <a href="#/sach" data-r="sach">Sách COB1</a>
+    <a href="#/tu-vung" data-r="tu-vung">Từ vựng</a>
+    <a href="#/tro-choi" data-r="tro-choi">Trò chơi</a>
+    <a href="#/lich-su" data-r="lich-su">Lịch sử</a>
+  </nav>
+  <div class="top-r"><button class="ibtn round" id="themeBtn" type="button"></button><button class="ibtn hidden" id="acctBtn" type="button"></button></div>
+</header>
+<main id="app" class="app"></main>
+<div id="gate" class="gate hidden"></div>
+<div id="toast" class="toast"></div>
+
+<script src="js/config.js"></script>
+<script>(window.API_URL ? ['enc/data'] : DATA_FILES.map(function (f) { return 'data/' + f; })).forEach(function (s) { document.write('<script src="' + s + '.js"><\/script>'); });</script>
+<script src="js/utils.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/views/home.js"></script>
+<script src="js/views/roadmap.js"></script>
+<script src="js/views/vocab.js"></script>
+<script src="js/views/matching.js"></script>
+<script src="js/views/practice.js"></script>
+<script src="js/views/exam.js"></script>
+<script src="js/views/history.js"></script>
+<script src="js/views/book.js"></script>
+<script src="js/views/tools.js"></script>
+<script src="js/views/games.js"></script>
+<script src="js/mascot.js"></script>
+<script src="js/quick-translate.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

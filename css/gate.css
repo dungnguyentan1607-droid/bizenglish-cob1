@@ -1,0 +1,38 @@
+/* ===== Màn đăng nhập (ảnh UEH: mờ ở rìa, rõ dần về giữa) ===== */
+.gate{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:40px 20px;overflow-x:hidden;overflow-y:auto;background:#cfd6ea}
+.gate-art{position:fixed;inset:0;overflow:hidden}
+.gate-bg{position:absolute;inset:0;background:url(img/ueh-login.jpg) center 40%/cover no-repeat}
+.gate-bg.sharp{filter:saturate(1.05)}
+.gate-bg.blur{filter:blur(18px) saturate(1.1);transform:scale(1.1);-webkit-mask-image:radial-gradient(ellipse 48% 55% at 50% 48%,transparent 0%,transparent 30%,rgba(0,0,0,.55) 58%,#000 82%);mask-image:radial-gradient(ellipse 48% 55% at 50% 48%,transparent 0%,transparent 30%,rgba(0,0,0,.55) 58%,#000 82%)}
+.gate-tint{position:absolute;inset:0;background:radial-gradient(ellipse closest-side at 50% 50%,rgba(255,255,255,.2),rgba(255,255,255,.7))}
+html[data-theme="dark"] .gate-tint{background:radial-gradient(ellipse closest-side at 50% 50%,rgba(22,20,28,.25),rgba(22,20,28,.75))}
+.gate-cap{position:fixed;left:5vw;bottom:5vh;color:var(--text);max-width:440px}
+.gate-cap .brand-main{font-size:56px}.gate-cap .brand-main b{color:var(--accent-2)}
+.gate-cap .brand-sub{color:var(--muted);font-size:12px}
+.gate-cap p{font-size:18px;font-weight:500;margin:14px 0 0}
+.gate-box{position:relative;z-index:1;width:100%;max-width:420px;display:flex;flex-direction:column;gap:6px;padding:34px 32px 26px;border-radius:30px;background:var(--glass);backdrop-filter:blur(8px) saturate(1.2);-webkit-backdrop-filter:blur(8px) saturate(1.2);border:1px solid rgba(255,255,255,.55);box-shadow:0 30px 60px -20px rgba(60,55,120,.45);color:var(--text)}
+html[data-theme="dark"] .gate-box{border-color:rgba(255,255,255,.12)}
+.gate-box h2{font-size:34px;margin:6px 0 2px}
+.gate-box label{font-weight:700;font-size:14px;margin-top:12px;display:flex;justify-content:space-between;gap:8px}
+.gate-box label small{font-weight:500;color:var(--muted)}
+.gate-box .field{width:100%;min-width:0;background:var(--card)}
+.gate-box .btn.primary{justify-content:center;margin-top:18px;padding:15px}
+.gate-msg{min-height:22px;font-size:14px;font-weight:600;color:var(--bad);margin-top:6px}
+.gate-msg.ok{color:var(--accent)}
+.gate-note{font-size:13px;color:var(--muted);margin:4px 0 0}
+.gate-dev{font-size:13px;background:var(--pink);color:#5a2465;border-radius:12px;padding:8px 12px;margin-top:10px}
+.gate-theme{position:absolute;top:18px;right:18px;z-index:2}
+.pw{position:relative}.pw .field{padding-right:46px}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:17px;opacity:.6;padding:6px}
+.pw button:hover{opacity:1}
+/* Hộp tài khoản (đè lên app) */
+.gate.ov{justify-content:center;background:rgba(30,28,60,.45);backdrop-filter:blur(4px)}
+.gate-x{position:absolute;top:14px;right:16px;border:0;background:none;font-size:18px;color:var(--muted)}
+.acct-links{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.acct-links .btn{justify-content:space-between}
+@media(max-width:900px){
+  .gate{padding:110px 16px 28px}
+  .gate-cap{left:20px;top:22px;bottom:auto}.gate-cap .brand-main{font-size:40px}.gate-cap p{display:none}
+  .gate-bg.blur{-webkit-mask-image:radial-gradient(ellipse 70% 38% at 50% 32%,transparent 25%,#000 85%);mask-image:radial-gradient(ellipse 70% 38% at 50% 32%,transparent 25%,#000 85%)}
+  .gate-bg{background-position:center 30%}
+}

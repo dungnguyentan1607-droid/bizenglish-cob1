@@ -1,0 +1,36 @@
+/* ===== Linh vật Bizzy ===== */
+.mascot{position:fixed;right:22px;bottom:18px;z-index:120;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+body.exam-mode .mascot,body.gated .mascot{display:none}
+.m-bot{pointer-events:auto;position:relative;width:92px;height:92px;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 10px 14px rgba(98,92,160,.35));transition:width .3s,height .3s}
+.mascot.mini .m-bot{width:64px;height:64px}
+.m-bot svg{width:100%;height:100%;overflow:visible;animation:m-bob 3.2s ease-in-out infinite}
+.m-bot .eye{transform-box:fill-box;transform-origin:center;animation:m-blink 5s infinite}
+.m-bot .arm-r{transform-box:fill-box;transform-origin:10% 20%}
+.mascot.wave .arm-r{animation:m-wave .5s ease-in-out 3}
+.mascot.hop .m-bot svg{animation:m-hop .6s ease}
+.m-dot{position:absolute;top:4px;right:6px;width:16px;height:16px;border-radius:50%;background:var(--accent-2);border:2px solid var(--card);display:none}
+.mascot.unread .m-dot{display:block;animation:m-pulse 1.6s infinite}
+.m-bubble{pointer-events:auto;position:relative;width:min(340px,calc(100vw - 44px));background:var(--card);border:1px solid var(--line);border-radius:22px 22px 6px 22px;padding:16px 18px 14px;box-shadow:0 20px 40px -16px rgba(80,74,150,.4);transform-origin:bottom right;animation:m-pop .28s ease}
+.m-bubble.hidden{display:none}
+.m-name{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-2);margin-bottom:6px}
+.m-text{font-size:16px;line-height:1.5;min-height:24px}
+.m-typing{display:inline-flex;gap:4px;padding:6px 0}.m-typing i{width:7px;height:7px;border-radius:50%;background:var(--lav);animation:m-dots 1s infinite}
+.m-typing i:nth-child(2){animation-delay:.15s}.m-typing i:nth-child(3){animation-delay:.3s}
+.m-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.m-chips a,.m-chips button{border:1px solid var(--lav);background:var(--accent-soft);color:var(--text);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.m-chips a:hover,.m-chips button:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.m-x{position:absolute;top:8px;right:10px;border:0;background:none;color:var(--dim);font-size:15px}
+/* Trên trang chủ: đứng phía trên lời chào, bong bóng thoại bên phải */
+.mascot-slot{min-height:120px;margin-bottom:14px}
+.mascot.docked{position:static;flex-direction:row;align-items:flex-end;gap:16px;pointer-events:auto}
+.mascot.docked .m-bot{width:118px;height:118px;flex:none}
+.mascot.docked .m-bubble{order:2;width:min(440px,calc(100vw - 180px));border-radius:22px 22px 22px 6px;margin-bottom:24px}
+@keyframes m-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes m-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes m-wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
+@keyframes m-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px) scale(1.04,.96)}}
+@keyframes m-pop{from{opacity:0;transform:scale(.85) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes m-dots{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@keyframes m-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.m-bot svg,.m-bot .eye,.mascot.wave .arm-r,.m-dot{animation:none!important}}
+@media(max-width:640px){.mascot.docked .m-bot{width:84px;height:84px}.mascot.docked .m-bubble{width:calc(100vw - 132px);margin-bottom:10px}.mascot-slot{min-height:90px}.mascot{right:12px;bottom:12px}.m-bot{width:70px;height:70px}.mascot.mini .m-bot{width:54px;height:54px}}
