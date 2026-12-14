@@ -1,7 +1,7 @@
-/* ===== Màn đăng nhập (ảnh UEH: mờ ở rìa, rõ dần về giữa) ===== */
+/* ===== Màn đăng nhập (ảnh nền: mờ ở rìa, rõ dần về giữa) ===== */
 .gate{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:40px 20px;overflow-x:hidden;overflow-y:auto;background:#cfd6ea}
 .gate-art{position:fixed;inset:0;overflow:hidden}
-.gate-bg{position:absolute;inset:0;background:url(img/ueh-login.jpg) center 40%/cover no-repeat}
+.gate-bg{position:absolute;inset:0;background:url(img/trang-nen.webp) center 40%/cover no-repeat}
 .gate-bg.sharp{filter:saturate(1.05)}
 .gate-bg.blur{filter:blur(18px) saturate(1.1);transform:scale(1.1);-webkit-mask-image:radial-gradient(ellipse 48% 55% at 50% 48%,transparent 0%,transparent 30%,rgba(0,0,0,.55) 58%,#000 82%);mask-image:radial-gradient(ellipse 48% 55% at 50% 48%,transparent 0%,transparent 30%,rgba(0,0,0,.55) 58%,#000 82%)}
 .gate-tint{position:absolute;inset:0;background:radial-gradient(ellipse closest-side at 50% 50%,rgba(255,255,255,.2),rgba(255,255,255,.7))}
