@@ -187,3 +187,6 @@ a.chip:hover{border-color:var(--brand)}
 .qt-m{margin-top:4px;color:var(--muted);font-size:13px}.qt-src{margin-top:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .qt-a{display:flex;gap:8px;margin-top:10px}.qt-a button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
 .qt-a button:hover{border-color:var(--brand)}
+.say{display:inline-flex;gap:6px;vertical-align:middle}
+.spk{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:3px 10px;font:600 12px/1.4 var(--font);cursor:pointer}
+.spk:hover{background:var(--accent-soft)}
